@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import "@/components/sites/wiseheartmidwifery/site.css";
+import { Footer } from "@/components/sites/wiseheartmidwifery/footer";
+import { Header } from "@/components/sites/wiseheartmidwifery/header";
 
 export const metadata: Metadata = {
-  title: "Website Clone",
-  description: "Pixel-perfect website clone",
+  title: {
+    default: "Wise Heart Midwifery | Empower Your Birth Journey—Schedule Now",
+    template: "%s — Wise Heart Midwifery",
+  },
+  description:
+    "Experience personalized, holistic homebirth midwifery care for pregnancy, birth, and postpartum in Utah and Idaho. Book a free consultation today.",
+  icons: { icon: "/favicon.webp" },
 };
 
 export default function RootLayout({
@@ -23,11 +20,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en-US">
+      <body className="wh-body">
+        <Header />
+        <main id="page">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
