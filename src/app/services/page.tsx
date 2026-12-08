@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBanner } from "@/components/sites/wiseheartmidwifery/cta-banner";
+import { asset } from "@/components/sites/wiseheartmidwifery/asset";
 import { Block, Fe } from "@/components/sites/wiseheartmidwifery/fluid";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     "Services provided by Wise Heart Midwifery: prenatal care, labor support, homebirth, postpartum care, newborn care, placenta encapsulation, and personalized herbal education with a Logan, UT midwife.",
 };
 
-const IMG = "/sites/wiseheartmidwifery/images";
+const IMG = asset("/sites/wiseheartmidwifery/images");
 
 const SERVICES: { text: string; justify: boolean }[] = [
   {

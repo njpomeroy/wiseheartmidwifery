@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { asset } from "@/components/sites/wiseheartmidwifery/asset";
 import { CtaBanner } from "@/components/sites/wiseheartmidwifery/cta-banner";
 import { Block, Fe } from "@/components/sites/wiseheartmidwifery/fluid";
 
@@ -42,7 +43,7 @@ export default function AboutPage() {
           </Block>
           <Block m="14/2/28/10" d="2/15/22/26" mz={1} dz={1} mv="center" dv="center" className="wh-block--image">
             <Image
-              src="/sites/wiseheartmidwifery/images/about-labor-support.webp"
+              src={asset("/sites/wiseheartmidwifery/images/about-labor-support.webp")}
               alt="Labor support during homebirth - Logan midwife"
               fill
               priority

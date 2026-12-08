@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { asset } from "@/components/sites/wiseheartmidwifery/asset";
 import { ContactForm } from "@/components/sites/wiseheartmidwifery/contact-form";
 import { Block, Fe } from "@/components/sites/wiseheartmidwifery/fluid";
 
@@ -32,7 +33,7 @@ export default function ContactPage() {
         </Block>
         <Block m="23/2/37/10" d="2/15/22/26" mv="center" dv="center" className="wh-block--image wh-block--contain">
           <Image
-            src="/sites/wiseheartmidwifery/images/logo-white.webp"
+            src={asset("/sites/wiseheartmidwifery/images/logo-white.webp")}
             alt="Wise Heart Midwifery logo - Logan midwife"
             fill
             sizes="(min-width: 768px) 42vw, 88vw"
