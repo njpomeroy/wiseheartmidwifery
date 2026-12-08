@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Accordion } from "@/components/sites/wiseheartmidwifery/accordion";
 import { ContactForm } from "@/components/sites/wiseheartmidwifery/contact-form";
+import { asset } from "@/components/sites/wiseheartmidwifery/asset";
 import { Block, Fe } from "@/components/sites/wiseheartmidwifery/fluid";
 
-const IMG = "/sites/wiseheartmidwifery/images";
+const IMG = asset("/sites/wiseheartmidwifery/images");
 
 const CARDS = [
   {

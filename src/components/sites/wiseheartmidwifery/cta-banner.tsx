@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "./asset";
 import { Block, Fe } from "./fluid";
 
 /* Full-width mountain photo with a dark overlay, a white heading and one button (About and Services pages). */
@@ -23,7 +24,7 @@ export function CtaBanner({
   return (
     <section className="wh-section">
       <div className="wh-section__bg">
-        <Image src="/sites/wiseheartmidwifery/images/mountains.webp" alt="" fill sizes="100vw" />
+        <Image src={asset("/sites/wiseheartmidwifery/images/mountains.webp")} alt="" fill sizes="100vw" />
         <div className="wh-section__overlay" />
       </div>
       <Fe mRows={mRows} dRows={dRows} gap={11}>
