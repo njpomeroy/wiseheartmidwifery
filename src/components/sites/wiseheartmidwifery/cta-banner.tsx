@@ -29,7 +29,7 @@ export function CtaBanner({
       </div>
       <Fe mRows={mRows} dRows={dRows} gap={11}>
         <Block m={headingArea.m} d={headingArea.d} mz={1} dz={1} dv="center" className="wh-rte">
-          <h1 className="wh-center wh-white">{heading}</h1>
+          <h2 className="wh-h1 wh-center wh-white">{heading}</h2>
         </Block>
         <Block m={buttonArea.m} d={buttonArea.d} mz={2} dz={2} mv="center" dv="center" className="wh-block--fill">
           <Link href={href} className="wh-btn wh-btn--stretch">

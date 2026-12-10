@@ -5,7 +5,7 @@ import { CtaBanner } from "@/components/sites/wiseheartmidwifery/cta-banner";
 import { Block, Fe } from "@/components/sites/wiseheartmidwifery/fluid";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: { absolute: "About: Logan, UT Homebirth Midwife | Wise Heart Midwifery" },
   description:
     "About the midwife and our philosophy of care at Wise Heart Midwifery.  Homebirth, waterbirth, VBAC, and personalized herbal education with a Logan, UT midwife.",
 };
@@ -19,6 +19,8 @@ export default function AboutPage() {
             <h1>About</h1>
           </Block>
           <Block m="5/2/13/10" d="5/2/18/13" mz={3} dz={3} className="wh-rte">
+            {/* Placeholder: replace with the midwife's full name and credentials. */}
+            <h2 className="wh-h4">[Midwife full name], [Credentials]</h2>
             <p className="wh-justify">
               I am the daughter of a natural childbirth instructor and the big sister to two homebirthed
               siblings.{"  "}Growing up, I knew that birth was one of the most momentous things that could happen

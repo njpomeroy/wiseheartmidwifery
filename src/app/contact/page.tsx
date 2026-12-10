@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { asset } from "@/components/sites/wiseheartmidwifery/asset";
+import { EmailLink, PhoneLink } from "@/components/sites/wiseheartmidwifery/contact-links";
 import { ContactForm } from "@/components/sites/wiseheartmidwifery/contact-form";
 import { Block, Fe } from "@/components/sites/wiseheartmidwifery/fluid";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: { absolute: "Contact: Logan, UT Homebirth Midwife | Wise Heart Midwifery" },
   description:
     "How to contact Wise Heart Midwifery for a free consultation.    Homebirth, waterbirth, VBAC, and personalized herbal education with a Logan, UT midwife.",
 };
@@ -22,10 +23,10 @@ export default function ContactPage() {
             Interested in learning more about homebirth and the services that we provide? Consults are always free!
           </p>
           <p>
-            wiseheartmidwifery@gmail.com
+            <EmailLink />
             <br />
             <br />
-            Jeanette (435) 232-6678
+            Jeanette <PhoneLink />
           </p>
         </Block>
         <Block m="10/2/23/10" d="10/2/22/12" mz={2} dz={2} dv="end">

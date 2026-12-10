@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 const NAV = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/services-faq", label: "FAQ" },
+  { href: "/testimonials", label: "Testimonials" },
   { href: "/contact", label: "Contact" },
 ];
 
