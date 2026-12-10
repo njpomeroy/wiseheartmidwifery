@@ -1,4 +1,5 @@
 import { Block, Fe } from "./fluid";
+import { EmailLink, PhoneLink } from "./contact-links";
 import { SocialLinks } from "./icons";
 
 const CITIES =
@@ -24,16 +25,16 @@ export function Footer() {
             <SocialLinks />
           </Block>
           <Block m="10/2/14/10" d="3/17/8/21" className="wh-rte">
-            <h4>Serving—</h4>
+            <h2 className="wh-h4">Serving—</h2>
             <p>Utah Counties: Cache, Box Elder, Rich, and Weber</p>
             <p>Idaho Counties: Franklin, Oneida, and Bear Lake</p>
           </Block>
           <Block m="15/2/19/10" d="3/21/7/26" mz={2} dz={2} className="wh-rte">
-            <h4>Contact</h4>
+            <h2 className="wh-h4">Contact</h2>
             <p>
-              wiseheartmidwifery@gmail.com
+              <EmailLink />
               <br />
-              Jeanette: (435) 232-6678
+              Jeanette: <PhoneLink />
             </p>
           </Block>
         </Fe>

@@ -71,11 +71,17 @@ export default function HomePage() {
             </h1>
           </Block>
           <Block m="10/2/13/10" d="9/3/11/26" mz={1} dz={1} className="wh-rte">
-            <h3 className="wh-center wh-tagline">
+            <h2 className="wh-h3 wh-center wh-tagline">
               {"Homebirth    ~    Waterbirth    ~   VBAC    ~   Herbal Education"}
-            </h3>
+            </h2>
           </Block>
         </Fe>
+        {/* Phones hide the header button (below 960px), so show a booking button on the first screen. */}
+        <div className="wh-mobile-cta">
+          <Link href="/contact" className="wh-btn">
+            Book a free consultation
+          </Link>
+        </div>
       </section>
 
       {/* Pregnancy & Birth */}
@@ -90,9 +96,9 @@ export default function HomePage() {
             />
           </Block>
           <Block m="16/2/20/10" d="5/16/8/26" mz={2} dz={2} className="wh-rte">
-            <h1>
+            <h2 className="wh-h1">
               <em>Pregnancy &amp; Birth</em>
-            </h1>
+            </h2>
           </Block>
           <Block m="20/2/40/9" d="9/16/19/26" mz={3} dz={3} className="wh-rte">
             <p className="wh-justify">
@@ -116,7 +122,7 @@ export default function HomePage() {
           <Block m="40/2/43/10" d="20/16/23/26" mz={4} dz={4} mv="center" dv="center">
             <div className="wh-btn-row wh-btn-row--right">
               <Link href="/about" className="wh-btn">
-                Learn more
+                Meet your midwife
               </Link>
             </div>
           </Block>
@@ -136,7 +142,7 @@ export default function HomePage() {
       <section className="wh-section">
         <Fe mRows={21} dRows={17} gap={11}>
           <Block m="3/2/8/10" d="4/2/8/10" className="wh-rte">
-            <h1>Contact Us</h1>
+            <h2 className="wh-h1">Contact Us</h2>
             <p>
               Interested in learning more about homebirth and the services that we provide? Consults are always
               free!

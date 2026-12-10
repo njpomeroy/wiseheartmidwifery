@@ -5,7 +5,7 @@ import { asset } from "@/components/sites/wiseheartmidwifery/asset";
 import { Block, Fe } from "@/components/sites/wiseheartmidwifery/fluid";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: { absolute: "Logan, UT Homebirth Midwife Services | Wise Heart Midwifery" },
   description:
     "Services provided by Wise Heart Midwifery: prenatal care, labor support, homebirth, postpartum care, newborn care, placenta encapsulation, and personalized herbal education with a Logan, UT midwife.",
 };

@@ -1,27 +1,58 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { EMAIL } from "./contact-links";
 
-const TO = "wiseheartmidwifery@gmail.com";
+const METHODS = [
+  { value: "email", label: "Email" },
+  { value: "voice", label: "Voice" },
+  { value: "text", label: "Text" },
+] as const;
+
+type Method = (typeof METHODS)[number]["value"];
+
+/* "2027-03-14" -> "March 14, 2027" (no time zone shift). */
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 /*
- * The source form posts to Squarespace's form service, which a clone cannot use.
- * This version keeps the same fields and look. On submit it opens the visitor's
- * email app with a message to the same address. Replace with a form service when hosting moves.
+ * The form sends nothing to a server. On submit it opens the visitor's default email app
+ * with a draft to the practice: every field goes into the subject and body (a mailto: link).
  */
 export function ContactForm({ submitLabel = "Send" }: { submitLabel?: string }) {
   const [sent, setSent] = useState(false);
+  const [method, setMethod] = useState<Method | "">("");
+  const phoneRequired = method === "voice" || method === "text";
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const first = String(data.get("fname") ?? "");
-    const last = String(data.get("lname") ?? "");
-    const email = String(data.get("email") ?? "");
-    const message = String(data.get("message") ?? "");
-    const subject = `Website inquiry from ${first} ${last}`.trim();
-    const body = `${message}\n\n${first} ${last}\n${email}`;
-    window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const get = (key: string) => String(data.get(key) ?? "").trim();
+    const name = `${get("fname")} ${get("lname")}`.trim();
+    const methodLabel = METHODS.find((m) => m.value === get("method"))?.label ?? "";
+    const due = get("due");
+
+    const subject = `Website inquiry from ${name}`;
+    const body = [
+      `Name: ${name}`,
+      `Email: ${get("email")}`,
+      `Phone: ${get("phone") || "(not given)"}`,
+      `Preferred contact method: ${methodLabel}`,
+      `Approximate due date: ${due ? formatDate(due) : "(not given)"}`,
+      "",
+      "Message:",
+      get("message"),
+    ].join("\n");
+
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
 
@@ -55,6 +86,40 @@ export function ContactForm({ submitLabel = "Send" }: { submitLabel?: string }) 
       <div className="wh-form__field">
         <label>
           <span className="wh-form__label">
+            Phone Number{phoneRequired && <span className="wh-form__req">(required)</span>}
+          </span>
+          <input name="phone" type="tel" autoComplete="tel" required={phoneRequired} />
+        </label>
+      </div>
+      <fieldset className="wh-form__field">
+        <legend className="wh-form__label">
+          Preferred Contact Method<span className="wh-form__req">(required)</span>
+        </legend>
+        <div className="wh-form__options">
+          {METHODS.map((m) => (
+            <label key={m.value} className="wh-form__option">
+              <input
+                type="radio"
+                name="method"
+                value={m.value}
+                required
+                checked={method === m.value}
+                onChange={() => setMethod(m.value)}
+              />
+              {m.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="wh-form__field">
+        <label>
+          <span className="wh-form__label">Approximate Due Date</span>
+          <input name="due" type="date" />
+        </label>
+      </div>
+      <div className="wh-form__field">
+        <label>
+          <span className="wh-form__label">
             Message<span className="wh-form__req">(required)</span>
           </span>
           <textarea name="message" required />
@@ -67,7 +132,7 @@ export function ContactForm({ submitLabel = "Send" }: { submitLabel?: string }) 
       </div>
       {sent && (
         <p className="wh-form__note" role="status">
-          Your email app should open with your message. If it does not, write to {TO}.
+          Your email app should open with a draft of your message. If it does not, write to {EMAIL}.
         </p>
       )}
     </form>
